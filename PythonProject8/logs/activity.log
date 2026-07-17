@@ -1,0 +1,86 @@
+2026-07-17 10:37:04,003 - INFO - Starting endpoint inspection...
+2026-07-17 10:37:13,395 - INFO - Inspection completed.
+2026-07-17 10:39:35,975 - INFO - Starting endpoint inspection...
+2026-07-17 10:39:42,329 - INFO - Inspection completed.
+2026-07-17 10:53:33,751 - INFO - Starting endpoint inspection...
+2026-07-17 10:53:40,075 - INFO - Inspection completed.
+2026-07-17 10:53:40,076 - INFO - Sending report to Gemini...
+2026-07-17 10:58:27,072 - INFO - Starting endpoint inspection...
+2026-07-17 10:58:33,238 - INFO - Inspection completed.
+2026-07-17 10:58:33,239 - INFO - Sending report to Gemini...
+2026-07-17 10:58:33,239 - INFO - AFC is enabled with max remote calls: 10.
+2026-07-17 10:58:33,995 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 404 Not Found"
+2026-07-17 11:01:00,237 - INFO - Starting endpoint inspection...
+2026-07-17 11:01:06,495 - INFO - Inspection completed.
+2026-07-17 11:01:06,495 - INFO - Sending report to Gemini...
+2026-07-17 11:01:06,495 - INFO - AFC is enabled with max remote calls: 10.
+2026-07-17 11:01:07,695 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 404 Not Found"
+2026-07-17 11:33:05,299 - INFO - Starting endpoint inspection...
+2026-07-17 11:33:11,984 - INFO - Inspection completed.
+2026-07-17 11:33:11,984 - INFO - Sending inspection report to Groq AI...
+2026-07-17 11:33:12,777 - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-07-17 11:33:12,787 - INFO - AI analysis completed.
+2026-07-17 11:35:18,661 - INFO - Starting endpoint inspection...
+2026-07-17 11:35:25,234 - INFO - Inspection completed.
+2026-07-17 11:35:25,234 - INFO - Sending inspection report to Groq AI...
+2026-07-17 11:35:26,324 - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-07-17 11:35:26,336 - INFO - AI analysis completed.
+2026-07-17 11:51:56,878 - INFO - Starting endpoint inspection...
+2026-07-17 11:52:04,298 - INFO - Inspection completed.
+2026-07-17 11:52:04,299 - INFO - Sending inspection report to Groq AI...
+2026-07-17 11:52:06,925 - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-07-17 11:52:06,936 - INFO - AI analysis completed.
+2026-07-17 11:52:47,948 - INFO - Verification Started
+2026-07-17 11:52:47,949 - INFO - Starting endpoint inspection...
+2026-07-17 11:52:54,508 - INFO - Inspection completed.
+2026-07-17 11:52:54,508 - INFO - Verification Completed - No Changes
+2026-07-17 12:49:41,509 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-07-17 12:49:41,509 - INFO - [33mPress CTRL+C to quit[0m
+2026-07-17 12:49:41,510 - INFO -  * Restarting with stat
+2026-07-17 12:49:42,237 - WARNING -  * Debugger is active!
+2026-07-17 12:49:42,240 - INFO -  * Debugger PIN: 194-422-777
+2026-07-17 12:50:15,666 - INFO - Starting endpoint inspection...
+2026-07-17 12:50:22,051 - INFO - Inspection completed.
+2026-07-17 12:50:22,051 - INFO - Sending inspection report to Groq AI...
+2026-07-17 12:50:23,076 - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-07-17 12:50:23,093 - INFO - AI analysis completed.
+2026-07-17 12:50:23,098 - INFO - 127.0.0.1 - - [17/Jul/2026 12:50:23] "GET / HTTP/1.1" 200 -
+2026-07-17 12:50:23,196 - INFO - 127.0.0.1 - - [17/Jul/2026 12:50:23] "GET /static/style.css HTTP/1.1" 200 -
+2026-07-17 12:50:23,231 - INFO - 127.0.0.1 - - [17/Jul/2026 12:50:23] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-07-17 12:52:28,822 - INFO - Starting endpoint inspection...
+2026-07-17 12:52:35,892 - INFO - Inspection completed.
+2026-07-17 12:52:35,893 - INFO - Sending inspection report to Groq AI...
+2026-07-17 12:52:36,513 - INFO - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-07-17 12:52:36,515 - INFO - AI analysis completed.
+2026-07-17 12:52:36,522 - INFO - 127.0.0.1 - - [17/Jul/2026 12:52:36] "GET / HTTP/1.1" 200 -
+2026-07-17 12:52:36,545 - INFO - 127.0.0.1 - - [17/Jul/2026 12:52:36] "GET /static/style.css HTTP/1.1" 200 -
+2026-07-17 12:58:25,706 - INFO -  * Detected change in 'C:\\Users\\maham\\PycharmProjects\\PythonProject8\\flask_app.py', reloading
+2026-07-17 12:58:25,778 - INFO -  * Restarting with stat
+2026-07-17 13:03:03,947 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-07-17 13:03:03,947 - INFO - [33mPress CTRL+C to quit[0m
+2026-07-17 13:03:03,948 - INFO -  * Restarting with stat
+2026-07-17 13:03:04,236 - WARNING -  * Debugger is active!
+2026-07-17 13:03:04,239 - INFO -  * Debugger PIN: 194-422-777
+2026-07-17 13:03:14,142 - INFO - 127.0.0.1 - - [17/Jul/2026 13:03:14] "GET / HTTP/1.1" 200 -
+2026-07-17 13:03:14,272 - INFO - 127.0.0.1 - - [17/Jul/2026 13:03:14] "GET /static/style.css HTTP/1.1" 200 -
+2026-07-17 13:03:44,408 - INFO - Starting endpoint inspection...
+2026-07-17 13:03:50,694 - INFO - Inspection completed.
+2026-07-17 13:03:50,694 - INFO - Scan requested from dashboard
+2026-07-17 13:03:50,695 - INFO - 127.0.0.1 - - [17/Jul/2026 13:03:50] "GET /scan HTTP/1.1" 200 -
+2026-07-17 13:04:15,141 - INFO - Starting endpoint inspection...
+2026-07-17 13:04:21,450 - INFO - Inspection completed.
+2026-07-17 13:04:21,451 - INFO - AI remediation proposal generated
+2026-07-17 13:04:21,451 - INFO - 127.0.0.1 - - [17/Jul/2026 13:04:21] "GET /generate_fix HTTP/1.1" 200 -
+2026-07-17 13:04:26,309 - INFO - User approved remediation execution
+2026-07-17 13:04:26,310 - INFO - 127.0.0.1 - - [17/Jul/2026 13:04:26] "POST /execute_fix HTTP/1.1" 200 -
+2026-07-17 13:04:30,262 - INFO - Starting endpoint inspection...
+2026-07-17 13:04:36,361 - INFO - Inspection completed.
+2026-07-17 13:04:36,361 - INFO - Verification completed
+2026-07-17 13:04:36,362 - INFO - 127.0.0.1 - - [17/Jul/2026 13:04:36] "GET /verify HTTP/1.1" 200 -
+2026-07-17 13:04:39,338 - INFO - 127.0.0.1 - - [17/Jul/2026 13:04:39] "GET /logs HTTP/1.1" 200 -
+2026-07-17 13:06:33,723 - INFO -  * Detected change in 'C:\\Users\\maham\\PycharmProjects\\PythonProject8\\logger_util.py', reloading
+2026-07-17 13:06:33,757 - INFO -  * Restarting with stat
+2026-07-17 13:07:55,671 - INFO -  * Restarting with stat
+2026-07-17 13:19:45,880 - INFO -  * Restarting with stat

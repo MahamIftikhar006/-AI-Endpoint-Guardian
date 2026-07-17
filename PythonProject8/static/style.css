@@ -1,0 +1,298 @@
+body {
+
+    background: #0b1120;
+
+    font-family: "Segoe UI", Arial, sans-serif;
+
+    color:white;
+
+    margin:0;
+
+}
+
+
+
+.container {
+
+    width:85%;
+
+    margin:auto;
+
+    padding:30px;
+
+}
+
+
+
+
+
+.header {
+
+    text-align:center;
+
+    margin-bottom:40px;
+
+}
+
+
+
+.header h1 {
+
+    font-size:42px;
+
+    color:#38bdf8;
+
+}
+
+
+
+.header p {
+
+    color:#cbd5e1;
+
+    font-size:18px;
+
+}
+
+
+
+
+
+
+.card {
+
+    background:#1e293b;
+
+    padding:25px;
+
+    margin:25px 0;
+
+    border-radius:18px;
+
+    border:1px solid #334155;
+
+    box-shadow:0 10px 25px rgba(0,0,0,0.4);
+
+}
+
+
+
+.card h2 {
+
+    color:#7dd3fc;
+
+}
+
+
+
+
+
+
+
+button {
+
+
+    padding:14px 28px;
+
+    margin:10px;
+
+    border:none;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+    font-size:16px;
+
+    font-weight:600;
+
+    color:white;
+
+    transition:0.3s;
+
+}
+
+
+
+button:hover {
+
+    transform:scale(1.05);
+
+    opacity:0.9;
+
+}
+
+
+
+
+
+
+
+/* Scan */
+
+.scan {
+
+    background:#0284c7;
+
+}
+
+
+.scan:hover {
+
+    background:#0ea5e9;
+
+}
+
+
+
+
+
+
+
+/* Approve */
+
+.approve {
+
+    background:#16a34a;
+
+}
+
+
+.approve:hover {
+
+    background:#22c55e;
+
+}
+
+
+
+
+
+
+/* Reject */
+
+.reject {
+
+    background:#dc2626;
+
+}
+
+
+.reject:hover {
+
+    background:#ef4444;
+
+}
+
+
+
+
+
+
+/* Logs */
+
+.logs-btn {
+
+    background:#9333ea;
+
+}
+
+
+.logs-btn:hover {
+
+    background:#a855f7;
+
+}
+
+
+
+
+
+
+
+.status {
+
+    background:#111827;
+
+    margin-top:20px;
+
+    padding:20px;
+
+    border-radius:12px;
+
+    border-left:5px solid #38bdf8;
+
+    min-height:40px;
+
+}
+
+
+
+
+
+
+pre {
+
+    white-space:pre-wrap;
+
+    overflow-x:auto;
+
+    color:#e2e8f0;
+
+    font-size:14px;
+
+}
+
+
+
+
+
+h3 {
+
+    color:#facc15;
+
+}
+
+
+
+
+
+#logs pre {
+
+    color:#86efac;
+
+}
+
+
+
+
+
+
+
+@media(max-width:768px){
+
+
+.container{
+
+    width:95%;
+
+}
+
+
+
+button{
+
+    width:90%;
+
+}
+
+
+
+.header h1{
+
+    font-size:30px;
+
+}
+
+
+}

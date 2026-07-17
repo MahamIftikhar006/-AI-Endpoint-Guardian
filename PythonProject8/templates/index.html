@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>AI Endpoint Guardian</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+<div class="header">
+
+<h1>🛡 AI Endpoint Guardian</h1>
+
+<p>
+AI Powered Endpoint Vulnerability Detection & Self-Healing System
+</p>
+
+</div>
+
+
+
+
+
+<!-- SECURITY SCAN -->
+
+<div class="card">
+
+
+<h2>🔍 Endpoint Security Assessment</h2>
+
+
+<button class="scan" onclick="startScan()">
+
+🔍 Start Security Scan
+
+</button>
+
+
+<div id="scanResult" class="status">
+
+Waiting for scan...
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+<!-- AI ANALYSIS -->
+
+<div class="card">
+
+
+<h2>🤖 AI Vulnerability Analysis</h2>
+
+
+<div id="aiResult" class="status">
+
+AI analysis will appear after scanning.
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+<!-- HUMAN APPROVAL -->
+
+<div class="card">
+
+
+<h2>👤 Human Approval Required</h2>
+
+
+<p>
+Review AI-generated remediation before applying changes.
+</p>
+
+
+
+<button class="approve" onclick="approveFix()">
+
+✅ Approve & Execute Fix
+
+</button>
+
+
+
+<button class="reject" onclick="rejectFix()">
+
+❌ Reject
+
+</button>
+
+
+
+<div id="execution" class="status">
+
+Waiting for approval...
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+
+<!-- VERIFICATION -->
+
+<div class="card">
+
+
+<h2>✔ Automatic Verification</h2>
+
+
+<div id="verification" class="status">
+
+Verification will run after remediation.
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+<!-- LOGS -->
+
+<div class="card">
+
+
+<h2>📜 Security Activity Logs</h2>
+
+
+<button class="logs-btn" onclick="loadLogs()">
+
+📜 View Logs
+
+</button>
+
+
+
+<div id="logs" class="status">
+
+No logs loaded.
+
+</div>
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+<script>
+
+
+let scanCompleted = false;
+
+
+
+// START SCAN
+
+function startScan(){
+
+
+document.getElementById("scanResult").innerHTML =
+"🔍 Scanning endpoint...";
+
+
+
+fetch("/start_process")
+
+
+.then(response => response.json())
+
+
+.then(data => {
+
+
+scanCompleted = true;
+
+
+
+document.getElementById("scanResult").innerHTML =
+
+`
+
+<h3>
+⚠ Vulnerability Report
+</h3>
+
+
+<pre>
+${JSON.stringify(data.vulnerability,null,2)}
+</pre>
+
+`;
+
+
+
+
+document.getElementById("aiResult").innerHTML =
+
+
+`
+
+<h3>
+🤖 AI Remediation Proposal
+</h3>
+
+
+<pre>
+${JSON.stringify(data.remediation,null,2)}
+</pre>
+
+`;
+
+
+
+})
+
+.catch(()=>{
+
+
+document.getElementById("scanResult").innerHTML =
+"❌ Scan failed";
+
+
+});
+
+
+}
+
+
+
+
+
+
+
+// APPROVE FIX
+
+
+function approveFix(){
+
+
+if(!scanCompleted){
+
+alert("Please perform security scan first.");
+
+return;
+
+}
+
+
+
+document.getElementById("execution").innerHTML =
+"⚙ Executing remediation...";
+
+
+
+fetch("/approve_fix",
+
+{
+
+method:"POST",
+
+headers:{
+
+"Content-Type":"application/json"
+
+},
+
+body:JSON.stringify({
+
+approved:true
+
+})
+
+})
+
+
+.then(response=>response.json())
+
+
+.then(data=>{
+
+
+document.getElementById("execution").innerHTML =
+
+
+`
+
+<h3>
+${data.status}
+</h3>
+
+
+<pre>
+${JSON.stringify(data.result,null,2)}
+</pre>
+
+`;
+
+
+
+
+document.getElementById("verification").innerHTML =
+
+
+`
+
+<h3>
+✔ Verification Completed
+</h3>
+
+
+<pre>
+${JSON.stringify(data.verification,null,2)}
+</pre>
+
+`;
+
+
+
+});
+
+
+}
+
+
+
+
+
+
+
+// REJECT
+
+
+function rejectFix(){
+
+
+document.getElementById("execution").innerHTML =
+
+
+`
+
+<h3>
+❌ Remediation rejected by administrator
+</h3>
+
+`;
+
+
+
+}
+
+
+
+
+
+
+
+
+// LOGS
+
+
+function loadLogs(){
+
+
+fetch("/logs")
+
+
+.then(response=>response.json())
+
+
+.then(data=>{
+
+
+document.getElementById("logs").innerHTML =
+
+
+`
+
+<pre>
+${data.logs}
+</pre>
+
+`;
+
+
+
+});
+
+
+}
+
+
+
+</script>
+
+
+</body>
+
+</html>
