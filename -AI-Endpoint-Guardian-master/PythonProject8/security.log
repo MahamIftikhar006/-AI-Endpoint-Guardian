@@ -1,0 +1,163 @@
+[2026-07-17 13:10:09] Security scan started
+[2026-07-17 13:10:09] Starting endpoint inspection...
+[2026-07-17 13:10:15] Inspection completed.
+[2026-07-17 13:10:15] Endpoint inspection completed
+[2026-07-17 13:10:15] AI remediation proposal generated
+[2026-07-17 13:10:15] Security scan started
+[2026-07-17 13:10:15] Starting endpoint inspection...
+[2026-07-17 13:10:21] Inspection completed.
+[2026-07-17 13:10:21] Endpoint inspection completed
+[2026-07-17 13:10:21] AI remediation proposal generated
+[2026-07-17 13:10:35] Human approved remediation
+[2026-07-17 13:10:35] Remediation executed
+[2026-07-17 13:10:35] Starting endpoint inspection...
+[2026-07-17 13:10:41] Inspection completed.
+[2026-07-17 13:10:41] Automatic verification completed
+[2026-07-17 13:13:58] Security scan started
+[2026-07-17 13:13:58] Starting endpoint inspection...
+[2026-07-17 13:14:05] Inspection completed.
+[2026-07-17 13:14:05] Endpoint inspection completed
+[2026-07-17 13:14:05] AI remediation proposal generated
+[2026-07-17 13:14:20] Human approved remediation
+[2026-07-17 13:14:20] Remediation executed
+[2026-07-17 13:14:20] Starting endpoint inspection...
+[2026-07-17 13:14:25] Inspection completed.
+[2026-07-17 13:14:25] Automatic verification completed
+[2026-07-17 13:19:53] Security scan started
+[2026-07-17 13:19:53] Starting endpoint inspection...
+[2026-07-17 13:19:59] Inspection completed.
+[2026-07-17 13:19:59] Endpoint inspection completed
+[2026-07-17 13:19:59] Sending inspection report to Groq AI...
+[2026-07-17 13:20:01] AI analysis completed.
+[2026-07-17 13:20:01] Dynamic AI remediation generated
+[2026-07-17 13:20:19] Human approved remediation
+[2026-07-17 13:20:19] Remediation executed
+[2026-07-17 13:20:19] Starting endpoint inspection...
+[2026-07-17 13:20:26] Inspection completed.
+[2026-07-17 13:20:26] Automatic verification completed
+[2026-07-17 13:24:14] Security scan started
+[2026-07-17 13:24:14] Starting endpoint inspection...
+[2026-07-17 13:24:20] Inspection completed.
+[2026-07-17 13:24:20] Endpoint inspection completed
+[2026-07-17 13:24:20] Sending inspection report to Groq AI...
+[2026-07-17 13:24:21] AI analysis completed.
+[2026-07-17 13:24:21] Dynamic AI remediation generated
+[2026-07-17 13:24:33] Human approved remediation
+[2026-07-17 13:24:33] Remediation executed
+[2026-07-17 13:24:33] Starting endpoint inspection...
+[2026-07-17 13:24:37] Human approved remediation
+[2026-07-17 13:24:37] Remediation executed
+[2026-07-17 13:24:37] Starting endpoint inspection...
+[2026-07-17 13:24:40] Inspection completed.
+[2026-07-17 13:24:40] Automatic verification completed
+[2026-07-17 13:24:43] Inspection completed.
+[2026-07-17 13:24:43] Automatic verification completed
+[2026-07-17 16:05:20] Security scan started
+[2026-07-17 16:05:20] Starting endpoint inspection...
+[2026-07-17 16:05:28] Inspection completed.
+[2026-07-17 16:05:28] Endpoint inspection completed
+[2026-07-17 16:05:28] Sending inspection report to Groq AI...
+[2026-07-17 16:05:29] AI analysis completed.
+[2026-07-17 16:05:29] Dynamic AI remediation generated
+[2026-07-17 16:05:29] Security scan started
+[2026-07-17 16:05:29] Starting endpoint inspection...
+[2026-07-17 16:05:35] Inspection completed.
+[2026-07-17 16:05:35] Endpoint inspection completed
+[2026-07-17 16:05:35] Sending inspection report to Groq AI...
+[2026-07-17 16:05:35] AI analysis completed.
+[2026-07-17 16:05:35] Dynamic AI remediation generated
+[2026-07-17 16:05:35] Security scan started
+[2026-07-17 16:05:35] Starting endpoint inspection...
+[2026-07-17 16:05:43] Inspection completed.
+[2026-07-17 16:05:43] Endpoint inspection completed
+[2026-07-17 16:05:43] Sending inspection report to Groq AI...
+[2026-07-17 16:05:44] AI analysis completed.
+[2026-07-17 16:05:44] Dynamic AI remediation generated
+[2026-07-17 16:07:40] Human approved remediation
+[2026-07-17 16:07:40] Remediation executed
+[2026-07-17 16:07:40] Starting endpoint inspection...
+[2026-07-17 16:07:45] Inspection completed.
+[2026-07-17 16:07:45] Automatic verification completed
+[2026-07-17 16:29:41] Starting AI Endpoint Guardian in LIVE mode
+[2026-07-17 16:30:23] Starting AI Endpoint Guardian in LIVE mode
+[2026-07-17 16:30:48] Starting AI Endpoint Guardian in LIVE mode
+[2026-07-17 16:31:05] Starting AI Endpoint Guardian in LIVE mode
+[2026-07-17 16:34:58] Starting AI Endpoint Guardian in LIVE mode
+[2026-07-17 16:34:59] Starting AI Endpoint Guardian in LIVE mode
+[2026-07-17 16:35:17] Security workflow started
+[2026-07-17 16:35:17] Starting endpoint inspection
+[2026-07-17 16:35:23] Endpoint inspection completed
+[2026-07-17 16:35:23] Sending endpoint report to Groq AI
+[2026-07-17 16:35:25] AI security analysis and remediation plan completed
+[2026-07-17 16:35:25] Remediation proposal created: 47ced450-d53e-41e7-83bf-513589188f58
+[2026-07-17 16:44:44] Starting AI Endpoint Guardian in LIVE mode
+[2026-07-17 16:45:09] Starting AI Endpoint Guardian in LIVE mode
+[2026-07-17 16:45:35] Starting AI Endpoint Guardian in LIVE mode
+[2026-07-17 16:45:52] Starting AI Endpoint Guardian in LIVE mode
+[2026-07-17 16:46:08] Starting AI Endpoint Guardian in LIVE mode
+[2026-07-17 16:46:30] Starting AI Endpoint Guardian in LIVE mode
+[2026-07-17 16:49:25] Starting AI Endpoint Guardian in LIVE mode
+[2026-07-17 16:49:26] Starting AI Endpoint Guardian in LIVE mode
+[2026-07-17 16:49:42] Security workflow started
+[2026-07-17 16:49:42] Starting endpoint inspection
+[2026-07-17 16:49:50] Endpoint inspection completed
+[2026-07-17 16:49:50] Sending endpoint report to Groq AI
+[2026-07-17 16:49:53] AI analysis and remediation planning completed
+[2026-07-17 16:49:53] Remediation proposal created: 39881726-f743-416f-bfb2-3ab3e56efffe
+[2026-07-17 16:50:11] Human approved remediation: 39881726-f743-416f-bfb2-3ab3e56efffe
+[2026-07-17 16:50:11] Executing approved remediation: ENABLE_NETWORK_PROTECTION
+[2026-07-17 16:50:13] Remediation completed: ENABLE_NETWORK_PROTECTION
+[2026-07-17 16:50:13] Executing approved remediation: ENABLE_PUA_PROTECTION
+[2026-07-17 16:50:15] Remediation completed: ENABLE_PUA_PROTECTION
+[2026-07-17 16:50:15] Starting endpoint inspection
+[2026-07-17 16:50:25] Endpoint inspection completed
+[2026-07-17 16:50:25] Automatic verification completed: 39881726-f743-416f-bfb2-3ab3e56efffe
+[2026-07-17 17:00:59] Security workflow started
+[2026-07-17 17:00:59] Starting endpoint inspection
+[2026-07-17 17:01:09] Endpoint inspection completed
+[2026-07-17 17:01:09] Sending endpoint report to Groq AI
+[2026-07-17 17:01:11] AI analysis and remediation planning completed
+[2026-07-17 17:01:11] Remediation proposal created: c310fd72-e71c-42b4-b0fd-14e6b684181b
+[2026-07-17 17:03:17] Security workflow started
+[2026-07-17 17:03:17] Starting endpoint inspection
+[2026-07-17 17:03:25] Endpoint inspection completed
+[2026-07-17 17:03:25] Sending endpoint report to Groq AI
+[2026-07-17 17:03:27] AI analysis and remediation planning completed
+[2026-07-17 17:03:27] Remediation proposal created: 6593caef-84cf-4ee5-915f-0e6191894129
+[2026-07-17 17:04:02] Human approved remediation: 6593caef-84cf-4ee5-915f-0e6191894129
+[2026-07-17 17:04:02] Executing approved remediation: ENABLE_DEFENDER_REALTIME
+[2026-07-17 17:04:04] Remediation completed: ENABLE_DEFENDER_REALTIME
+[2026-07-17 17:04:04] Executing approved remediation: ENABLE_PUA_PROTECTION
+[2026-07-17 17:04:07] Remediation completed: ENABLE_PUA_PROTECTION
+[2026-07-17 17:04:07] Executing approved remediation: ENABLE_NETWORK_PROTECTION
+[2026-07-17 17:04:10] Remediation completed: ENABLE_NETWORK_PROTECTION
+[2026-07-17 17:04:10] Executing approved remediation: ENABLE_CLOUD_PROTECTION
+[2026-07-17 17:04:12] Remediation completed: ENABLE_CLOUD_PROTECTION
+[2026-07-17 17:04:12] Executing approved remediation: UPDATE_DEFENDER_SIGNATURES
+[2026-07-17 17:05:12] Remediation failed: UPDATE_DEFENDER_SIGNATURES: PowerShell execution timed out.
+[2026-07-17 17:05:12] Executing approved remediation: START_QUICK_SCAN
+[2026-07-17 17:06:12] Remediation failed: START_QUICK_SCAN: PowerShell execution timed out.
+[2026-07-17 17:06:12] Starting endpoint inspection
+[2026-07-17 17:06:20] Security workflow started
+[2026-07-17 17:06:20] Starting endpoint inspection
+[2026-07-17 17:06:26] Endpoint inspection completed
+[2026-07-17 17:06:26] Automatic verification completed: 6593caef-84cf-4ee5-915f-0e6191894129
+[2026-07-17 17:06:30] Endpoint inspection completed
+[2026-07-17 17:06:30] Sending endpoint report to Groq AI
+[2026-07-17 17:06:33] AI analysis and remediation planning completed
+[2026-07-17 17:06:33] Remediation proposal created: b277acd4-65d3-4824-b8b4-cb66153684d2
+[2026-07-17 17:06:39] Human approved remediation: b277acd4-65d3-4824-b8b4-cb66153684d2
+[2026-07-17 17:06:39] Executing approved remediation: ENABLE_CLOUD_PROTECTION
+[2026-07-17 17:06:41] Remediation completed: ENABLE_CLOUD_PROTECTION
+[2026-07-17 17:06:41] Executing approved remediation: UPDATE_DEFENDER_SIGNATURES
+[2026-07-17 17:06:50] Remediation completed: UPDATE_DEFENDER_SIGNATURES
+[2026-07-17 17:06:50] Executing approved remediation: START_QUICK_SCAN
+[2026-07-17 17:06:52] Remediation failed: START_QUICK_SCAN: Start-MpScan : A scan is already in progress on this device.
+At line:1 char:1
++ Start-MpScan -ScanType QuickScan
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : MetadataError: (MSFT_MpScan:ROOT\Microsoft\...der\MSFT_MpScan) [Start-MpScan], CimException
+    + FullyQualifiedErrorId : MI RESULT 16,Start-MpScan
+[2026-07-17 17:06:52] Starting endpoint inspection
+[2026-07-17 17:06:59] Endpoint inspection completed
+[2026-07-17 17:06:59] Automatic verification completed: b277acd4-65d3-4824-b8b4-cb66153684d2

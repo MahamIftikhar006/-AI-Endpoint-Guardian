@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>AI Endpoint Guardian</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+
+    <div class="header">
+
+        <h1>🛡 AI Endpoint Guardian</h1>
+
+        <p>
+            AI-Powered Endpoint Vulnerability Detection
+            & Self-Healing System
+        </p>
+
+        <div class="status">
+
+            Current Mode:
+
+            <strong id="modeText">
+                {{ "LIVE" if live_mode else "SIMULATION" }}
+            </strong>
+
+        </div>
+
+    </div>
+
+
+    <!-- SECURITY SCAN -->
+
+    <div class="card">
+
+        <h2>🔍 Endpoint Security Assessment</h2>
+
+        <button
+            id="scanButton"
+            class="scan"
+            onclick="startScan()"
+        >
+            🔍 Start Security Scan
+        </button>
+
+        <div id="scanResult" class="status">
+            Waiting for scan...
+        </div>
+
+    </div>
+
+
+    <!-- AI ANALYSIS -->
+
+    <div class="card">
+
+        <h2>🤖 AI Vulnerability Analysis</h2>
+
+        <div id="aiResult" class="status">
+            AI analysis will appear after scanning.
+        </div>
+
+    </div>
+
+
+    <!-- HUMAN APPROVAL -->
+
+    <div class="card">
+
+        <h2>👤 Human Approval Required</h2>
+
+        <p>
+            Review the trusted remediation plan before
+            applying changes.
+        </p>
+
+        <button
+            id="approveButton"
+            class="approve"
+            onclick="approveFix()"
+            disabled
+        >
+            ✅ Approve & Execute Fix
+        </button>
+
+        <button
+            id="rejectButton"
+            class="reject"
+            onclick="rejectFix()"
+            disabled
+        >
+            ❌ Reject
+        </button>
+
+        <div id="execution" class="status">
+            Waiting for approval...
+        </div>
+
+    </div>
+
+
+    <!-- VERIFICATION -->
+
+    <div class="card">
+
+        <h2>✔ Automatic Verification</h2>
+
+        <div id="verification" class="status">
+            Verification will run after remediation.
+        </div>
+
+    </div>
+
+
+    <!-- LOGS -->
+
+    <div class="card">
+
+        <h2>📜 Security Activity Logs</h2>
+
+        <button
+            class="logs-btn"
+            onclick="loadLogs()"
+        >
+            📜 View Logs
+        </button>
+
+        <div id="logs" class="status">
+            No logs loaded.
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+    let currentRemediationId = null;
+    let scanCompleted = false;
+
+
+    function escapeHtml(value) {
+
+        return String(value ?? "")
+            .replaceAll("&", "&amp;")
+            .replaceAll("<", "&lt;")
+            .replaceAll(">", "&gt;")
+            .replaceAll('"', "&quot;")
+            .replaceAll("'", "&#039;");
+    }
+
+
+    function setApprovalButtons(enabled) {
+
+        document.getElementById(
+            "approveButton"
+        ).disabled = !enabled;
+
+        document.getElementById(
+            "rejectButton"
+        ).disabled = !enabled;
+    }
+
+
+    async function parseResponse(response) {
+
+        let data;
+
+        try {
+
+            data = await response.json();
+
+        } catch {
+
+            throw new Error(
+                "The server returned an invalid response."
+            );
+        }
+
+        if (!response.ok) {
+
+            throw new Error(
+                data.error ||
+                data.message ||
+                data.status ||
+                `Request failed with status ${response.status}`
+            );
+        }
+
+        return data;
+    }
+
+
+    // ==========================
+    // START SECURITY SCAN
+    // ==========================
+
+    async function startScan() {
+
+        const scanButton =
+            document.getElementById("scanButton");
+
+        scanButton.disabled = true;
+
+        setApprovalButtons(false);
+
+        currentRemediationId = null;
+        scanCompleted = false;
+
+        document.getElementById(
+            "scanResult"
+        ).innerHTML =
+            "🔍 Scanning endpoint...";
+
+        document.getElementById(
+            "aiResult"
+        ).innerHTML =
+            "🤖 AI is analyzing the endpoint...";
+
+        document.getElementById(
+            "execution"
+        ).innerHTML =
+            "Waiting for approval...";
+
+        document.getElementById(
+            "verification"
+        ).innerHTML =
+            "Verification will run after remediation.";
+
+        try {
+
+            const response = await fetch(
+                "/start_process",
+                {
+                    method: "GET",
+                    cache: "no-store"
+                }
+            );
+
+            const data = await parseResponse(
+                response
+            );
+
+            console.log(
+                "Scan response:",
+                data
+            );
+
+            if (!data.remediation_id) {
+
+                throw new Error(
+                    "The server did not return a remediation ID."
+                );
+            }
+
+            currentRemediationId =
+                data.remediation_id;
+
+            scanCompleted = true;
+
+            document.getElementById(
+                "modeText"
+            ).textContent =
+                data.mode || "UNKNOWN";
+
+            document.getElementById(
+                "scanResult"
+            ).innerHTML = `
+
+                <h3>
+                    ⚠ Vulnerability Report
+                </h3>
+
+                <p>
+                    <strong>Risk Level:</strong>
+                    ${escapeHtml(
+                        data.vulnerability?.risk_level
+                    )}
+                </p>
+
+                <p>
+                    <strong>Reason:</strong>
+                    ${escapeHtml(
+                        data.vulnerability?.reason
+                    )}
+                </p>
+
+                <pre>${escapeHtml(
+                    JSON.stringify(
+                        data.vulnerability?.detected,
+                        null,
+                        2
+                    )
+                )}</pre>
+            `;
+
+
+            document.getElementById(
+                "aiResult"
+            ).innerHTML = `
+
+                <h3>
+                    🤖 AI Remediation Proposal
+                </h3>
+
+                <p>
+                    <strong>Mode:</strong>
+                    ${escapeHtml(data.mode)}
+                </p>
+
+                <p>
+                    <strong>Remediation ID:</strong>
+                    ${escapeHtml(
+                        currentRemediationId
+                    )}
+                </p>
+
+                <pre>${escapeHtml(
+                    JSON.stringify(
+                        data.remediation,
+                        null,
+                        2
+                    )
+                )}</pre>
+            `;
+
+
+            const steps =
+                data.remediation?.steps || [];
+
+            if (
+                data.approval_required &&
+                steps.length > 0
+            ) {
+
+                setApprovalButtons(true);
+
+                document.getElementById(
+                    "execution"
+                ).innerHTML =
+                    "Review the remediation plan and approve or reject it.";
+
+            } else {
+
+                setApprovalButtons(false);
+
+                document.getElementById(
+                    "execution"
+                ).innerHTML =
+                    "No remediation action is required.";
+            }
+
+        } catch (error) {
+
+            currentRemediationId = null;
+            scanCompleted = false;
+
+            setApprovalButtons(false);
+
+            document.getElementById(
+                "scanResult"
+            ).innerHTML = `
+
+                <h3>❌ Scan Failed</h3>
+
+                <p>
+                    ${escapeHtml(error.message)}
+                </p>
+            `;
+
+            document.getElementById(
+                "aiResult"
+            ).innerHTML =
+                "AI analysis could not be completed.";
+
+        } finally {
+
+            scanButton.disabled = false;
+        }
+    }
+
+
+    // ==========================
+    // APPROVE REMEDIATION
+    // ==========================
+
+    async function approveFix() {
+
+        if (
+            !scanCompleted ||
+            !currentRemediationId
+        ) {
+
+            document.getElementById(
+                "execution"
+            ).innerHTML = `
+
+                <h3>Invalid Request</h3>
+
+                <p>
+                    No remediation ID is available.
+                    Run the security scan again.
+                </p>
+            `;
+
+            return;
+        }
+
+
+        const confirmed = window.confirm(
+
+            "This will apply approved security changes " +
+            "to this Windows endpoint. Continue?"
+        );
+
+
+        if (!confirmed) {
+
+            return;
+        }
+
+
+        setApprovalButtons(false);
+
+
+        document.getElementById(
+            "execution"
+        ).innerHTML =
+            "⚙ Executing approved remediation...";
+
+
+        try {
+
+            const response = await fetch(
+
+                "/approve_fix",
+
+                {
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type":
+                            "application/json"
+                    },
+
+                    body: JSON.stringify({
+
+                        approved: true,
+
+                        remediation_id:
+                            currentRemediationId
+                    })
+                }
+            );
+
+
+            const data = await parseResponse(
+                response
+            );
+
+
+            document.getElementById(
+                "execution"
+            ).innerHTML = `
+
+                <h3>
+                    ${escapeHtml(
+                        data.status ||
+                        "Remediation Completed"
+                    )}
+                </h3>
+
+                <pre>${escapeHtml(
+                    JSON.stringify(
+                        data.result,
+                        null,
+                        2
+                    )
+                )}</pre>
+            `;
+
+
+            document.getElementById(
+                "verification"
+            ).innerHTML = `
+
+                <h3>
+                    ✔ Verification Completed
+                </h3>
+
+                <pre>${escapeHtml(
+                    JSON.stringify(
+                        data.verification,
+                        null,
+                        2
+                    )
+                )}</pre>
+            `;
+
+
+            currentRemediationId = null;
+            scanCompleted = false;
+
+        } catch (error) {
+
+            document.getElementById(
+                "execution"
+            ).innerHTML = `
+
+                <h3>Execution Error</h3>
+
+                <p>
+                    ${escapeHtml(error.message)}
+                </p>
+            `;
+
+
+            setApprovalButtons(
+                Boolean(currentRemediationId)
+            );
+        }
+    }
+
+
+    // ==========================
+    // REJECT REMEDIATION
+    // ==========================
+
+    async function rejectFix() {
+
+        if (!currentRemediationId) {
+
+            document.getElementById(
+                "execution"
+            ).innerHTML =
+                "No pending remediation exists.";
+
+            return;
+        }
+
+
+        setApprovalButtons(false);
+
+
+        try {
+
+            const response = await fetch(
+
+                "/reject_fix",
+
+                {
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type":
+                            "application/json"
+                    },
+
+                    body: JSON.stringify({
+
+                        remediation_id:
+                            currentRemediationId
+                    })
+                }
+            );
+
+
+            const data = await parseResponse(
+                response
+            );
+
+
+            document.getElementById(
+                "execution"
+            ).innerHTML = `
+
+                <h3>
+                    ❌ Remediation Rejected
+                </h3>
+
+                <p>
+                    ${escapeHtml(
+                        data.message ||
+                        "No changes were applied."
+                    )}
+                </p>
+            `;
+
+
+            currentRemediationId = null;
+            scanCompleted = false;
+
+        } catch (error) {
+
+            document.getElementById(
+                "execution"
+            ).innerHTML = `
+
+                <h3>Rejection Error</h3>
+
+                <p>
+                    ${escapeHtml(error.message)}
+                </p>
+            `;
+
+
+            setApprovalButtons(
+                Boolean(currentRemediationId)
+            );
+        }
+    }
+
+
+    // ==========================
+    // LOAD LOGS
+    // ==========================
+
+    async function loadLogs() {
+
+        document.getElementById(
+            "logs"
+        ).innerHTML =
+            "Loading logs...";
+
+
+        try {
+
+            const response = await fetch(
+
+                "/logs",
+
+                {
+                    method: "GET",
+                    cache: "no-store"
+                }
+            );
+
+
+            const data = await parseResponse(
+                response
+            );
+
+
+            document.getElementById(
+                "logs"
+            ).innerHTML = `
+
+                <pre>${escapeHtml(
+                    data.logs
+                )}</pre>
+            `;
+
+        } catch (error) {
+
+            document.getElementById(
+                "logs"
+            ).innerHTML = `
+
+                <h3>Logs Error</h3>
+
+                <p>
+                    ${escapeHtml(error.message)}
+                </p>
+            `;
+        }
+    }
+
+</script>
+
+</body>
+</html>
